@@ -42,7 +42,7 @@
         <service
             android:name=".DozeService"
             android:exported="true"
-            android:permission="NubiaDozeService">
+            android:permission="OppoDozeService">
         </service>
 
         <activity
