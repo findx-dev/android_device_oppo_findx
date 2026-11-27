@@ -19,3 +19,6 @@
 /dev/block/platform/soc/1d84000\.ufshc/by-name/oppodycnvbk                                             u:object_r:modem_efs_partition_device:s0
 /dev/block/platform/soc/1d84000\.ufshc/by-name/oppostanvbk                                             u:object_r:modem_efs_partition_device:s0
 /dev/block/platform/soc/1d84000\.ufshc/by-name/opporeserve1                                            u:object_r:modem_efs_partition_device:s0
+
+# LiveDisplay
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay-service\.findx    u:object_r:hal_lineage_livedisplay_sysfs_exec:s0
