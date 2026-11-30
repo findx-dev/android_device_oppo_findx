@@ -1,0 +1,2 @@
+# OEM reserve partition
+type vendor_reserve_partition, dev_type;
