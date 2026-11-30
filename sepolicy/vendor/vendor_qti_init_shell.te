@@ -1,2 +1,5 @@
 allow vendor_qti_init_shell proc_watermark_scale_factor:file w_file_perms;
 allow vendor_qti_init_shell proc_watermark_boost_factor:file w_file_perms;
+
+allow vendor_qti_init_shell vendor_reserve_partition:blk_file r_file_perms;
+rw_dir_file(vendor_qti_init_shell, sysfs_motor)
