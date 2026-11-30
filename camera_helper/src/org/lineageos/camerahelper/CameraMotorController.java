@@ -30,6 +30,8 @@ public class CameraMotorController {
     public static final String POSITION_DOWN = "1";
     public static final String POSITION_UP = "0";
 
+    public static final int MOTOR_MAX_RETRIES = 5;
+
     private CameraMotorController() {
         // This class is not supposed to be instantiated
     }

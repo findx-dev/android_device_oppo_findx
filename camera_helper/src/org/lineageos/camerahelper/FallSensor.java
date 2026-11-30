@@ -30,15 +30,20 @@ public class FallSensor implements SensorEventListener {
     private SensorManager mSensorManager;
     private Sensor mSensor;
     private Context mContext;
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private final CameraMotorMover mMover = new CameraMotorMover(mHandler);
+    private final TorchController mTorch;
+    private volatile boolean mTorchOnRetract;
 
     public FallSensor(Context context) {
         mContext = context;
         mSensorManager = mContext.getSystemService(SensorManager.class);
         mExecutorService = Executors.newSingleThreadExecutor();
+        mTorch = new TorchController(context, mHandler);
 
         for (Sensor sensor : mSensorManager.getSensorList(Sensor.TYPE_ALL)) {
             if (DEBUG) Log.d(TAG, "Sensor type: " + sensor.getStringType());
-            if (TextUtils.equals(sensor.getStringType(), "camera_protect")) {
+            if (TextUtils.equals(sensor.getStringType(), "free_fall_detect")) {
                 if (DEBUG) Log.d(TAG, "Found fall sensor");
                 mSensor = sensor;
                 break;
@@ -60,21 +65,30 @@ public class FallSensor implements SensorEventListener {
         }
 
         // Close the camera
-        CameraMotorController.setMotorDirection(CameraMotorController.DIRECTION_DOWN);
-        CameraMotorController.setMotorEnabled();
+        mTorchOnRetract = mTorch.isEnabled();
+        if (mTorchOnRetract) {
+            mTorch.setEnabled(false);
+        }
+        CameraMotorService.setFallProtection(true);
+        mMover.move(false);
 
         // Show alert dialog informing user that we closed the camera
-        new Handler(Looper.getMainLooper()).post(() -> {
+        mHandler.post(() -> {
             AlertDialog alertDialog = new AlertDialog.Builder(mContext)
                     .setTitle(R.string.free_fall_detected_title)
                     .setMessage(R.string.free_fall_detected_message)
                     .setNegativeButton(R.string.raise_the_camera, (dialog, which) -> {
                         // Reopen the camera
-                        CameraMotorController.setMotorDirection(CameraMotorController.DIRECTION_UP);
-                        CameraMotorController.setMotorEnabled();
+                        if (mTorchOnRetract) {
+                            mTorchOnRetract = false;
+                            mTorch.setEnabled(true);
+                        }
+                        CameraMotorService.setFallProtection(false);
+                        mMover.move(true);
                     })
                     .setPositiveButton(R.string.close, (dialog, which) -> {
                         // Go back to home screen
+                        mTorchOnRetract = false;
                         Intent intent = new Intent(Intent.ACTION_MAIN);
                         intent.addCategory(Intent.CATEGORY_HOME);
                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -95,7 +109,7 @@ public class FallSensor implements SensorEventListener {
     void enable() {
         if (DEBUG) Log.d(TAG, "Enabling");
         mExecutorService.submit(() -> {
-            mSensorManager.registerListener(this, mSensor, SensorManager.SENSOR_DELAY_FASTEST);
+            mSensorManager.registerListener(this, mSensor, SensorManager.SENSOR_DELAY_NORMAL);
         });
     }
 
