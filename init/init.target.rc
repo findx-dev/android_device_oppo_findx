@@ -15,6 +15,12 @@ on init
     chmod 0666 /sys/class/motor/hall_calibration
     chmod 0666 /sys/class/motor/position
 
+service oppo-hall-sh /vendor/bin/init.oppo.hall.sh
+    class late_start
+    user system
+    group system
+    oneshot
+
 on boot
     # Smart mic
     chmod 0660 /dev/ttyHS1
