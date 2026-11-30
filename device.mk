@@ -153,6 +153,9 @@ PRODUCT_PACKAGES += \
     libui_shim.vendor \
     vendor.qti.hardware.camera.device@1.0.vendor
 
+PRODUCT_PACKAGES += \
+    OnePlusCameraHelper
+
 # Common init scripts
 PRODUCT_PACKAGES += \
     init.qcom.early_boot.sh \
