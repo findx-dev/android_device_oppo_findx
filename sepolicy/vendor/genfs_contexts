@@ -17,3 +17,5 @@ genfscon sysfs /kernel/oppo_display/hbm                                    u:obj
 genfscon sysfs /kernel/oppo_display/dimlayer_bl_en                         u:object_r:sysfs_livedisplay_tuneable:s0
 
 genfscon sysfs /devices/platform/soc/0.qcom,oembackup_sharedmem/uio            u:object_r:sysfs_uio_file:s0
+
+genfscon sysfs /class/motor                            u:object_r:sysfs_motor:s0
