@@ -137,6 +137,9 @@ ro.vendor.display.cabl=2
 # DRM
 drm.service.enabled=true
 
+# Face unlock
+persist.vendor.faceunlock.tee=false
+
 # FRP
 ro.frp.pst=/dev/block/bootdevice/by-name/frp
 
