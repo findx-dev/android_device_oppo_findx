@@ -426,3 +426,4 @@ firmware_directories /mnt/vendor/persist/ /vendor/firmware_mnt/image/
 
 # Charger
 /sys/class/power_supply/battery   charging_enabled         0660    system    system
+/sys/class/power_supply/battery   mmi_charging_enable      0660    system    system
