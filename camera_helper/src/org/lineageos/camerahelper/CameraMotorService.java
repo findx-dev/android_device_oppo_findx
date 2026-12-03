@@ -28,6 +28,9 @@ public class CameraMotorService extends Service implements Handler.Callback {
     public static final int MSG_CAMERA_OPEN = 1001;
 
     public static final String ACTION_HOLD_DOWN = "org.lineageos.camerahelper.HOLD_DOWN";
+    public static final String ACTION_FACE_UNLOCK = "org.lineageos.camerahelper.FACE_UNLOCK";
+    public static final String EXTRA_ACTIVE = "active";
+    private static final String FACE_UNLOCK_CAMERA = "face_unlock";
 
     private static volatile boolean sFallProtection;
     private static Handler sHandler;
@@ -93,6 +96,13 @@ public class CameraMotorService extends Service implements Handler.Callback {
             String action = intent.getAction();
             if (ACTION_HOLD_DOWN.equals(action)) {
                 setFallProtection(true);
+            } else if (ACTION_FACE_UNLOCK.equals(action)) {
+                if (intent.getBooleanExtra(EXTRA_ACTIVE, false)) {
+                    mOpenCameras.add(FACE_UNLOCK_CAMERA);
+                } else {
+                    mOpenCameras.remove(FACE_UNLOCK_CAMERA);
+                }
+                updateCameraState();
             }
         }
         return START_STICKY;
