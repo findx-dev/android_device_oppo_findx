@@ -1,0 +1,43 @@
+/*
+ * SPDX-FileCopyrightText: 2026 The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package vendor.oplus.hardware.biometrics.face@1.0;
+
+import IBiometricsFaceClientCallback;
+
+interface IBiometricsFace {
+    setCallback(IBiometricsFaceClientCallback clientCallback) generates (uint64_t deviceId);
+    setActiveUser(int32_t userId, string storePath) generates (Status status);
+    generateChallenge(uint32_t challengeTimeoutSec) generates (uint64_t challenge);
+    enroll(vec<uint8_t> hat, uint32_t gid, uint32_t timeoutSec, vec<Feature> disabledFeatures)
+            generates (Status status);
+    revokeChallenge() generates (Status status);
+    setFeature(Feature feature, bool enabled, vec<uint8_t> hat, uint32_t faceId)
+            generates (Status status);
+    getFeature(Feature feature, uint32_t faceId) generates (Status status);
+    getAuthenticatorId() generates (uint64_t authenticatorId);
+    cancel() generates (Status status);
+    enumerate() generates (Status status);
+    remove(uint32_t gid, uint32_t faceId) generates (Status status);
+    authenticate(uint64_t operationId, uint32_t gid, uint32_t type) generates (Status status);
+    userActivity() generates (Status status);
+    resetLockout(vec<uint8_t> hat) generates (Status status);
+    getEnrollmentTotalTimes() generates (int32_t times);
+    setPreviewFrame(RectHal rect) generates (Status status);
+    dynamicallyConfigLog(FaceLogType type, uint32_t on) generates (int64_t result);
+    updateSettingSwitchStatus(SwitchType switchType, bool on) generates (Status status);
+    verifyFace(uint32_t clientMode, uint32_t rdiMode) generates (Status status);
+    getPreViewHeight() generates (int32_t height);
+    getPreViewWidth() generates (int32_t width);
+    get(uint32_t type) generates (int32_t value);
+    executeCommand(uint32_t type) generates (int32_t result);
+    frameCallback(uint64_t frameNumber, vec<uint8_t> returnParams) generates (Status status);
+    getDepthToDistance() generates (int64_t distance);
+    adjustIRFrameRate(uint32_t rate) generates (int64_t result);
+    notifyFallDown() generates (int64_t result);
+    startSelfCalibration() generates (int64_t result);
+    getFaceDoeImage() generates (int64_t result);
+    startFaceDoeCheck() generates (int64_t result);
+};

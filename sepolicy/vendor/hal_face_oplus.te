@@ -1,0 +1,27 @@
+type hal_face_oplus, domain;
+hal_server_domain(hal_face_oplus, hal_face)
+
+type hal_face_oplus_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_face_oplus)
+
+# Loads the face TA and exchanges data with it.
+allow hal_face_oplus tee_device:chr_file rw_file_perms;
+allow hal_face_oplus mx6300_device:chr_file rw_file_perms;
+
+allow hal_face_oplus vendor_face_data_file:dir create_dir_perms;
+allow hal_face_oplus vendor_face_data_file:file create_file_perms;
+
+# Structured light calibration and projector temperatures.
+allow hal_face_oplus mnt_vendor_file:dir search;
+r_dir_file(hal_face_oplus, persist_camera_file)
+r_dir_file(hal_face_oplus, proc_face)
+
+# Face recognition model.
+r_dir_file(hal_face_oplus, vendor_face_model_file)
+
+# Model and SDK versions, structured light state.
+set_prop(hal_face_oplus, vendor_face_oplus_prop)
+
+# Debug switches and the ORMS performance HAL, neither is needed.
+dontaudit hal_face_oplus { default_prop system_prop }:file r_file_perms;
+dontaudit hal_face_oplus default_android_hwservice:hwservice_manager find;

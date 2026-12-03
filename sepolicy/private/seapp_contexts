@@ -1,1 +1,2 @@
 user=system seinfo=platform name=org.lineageos.camerahelper domain=camera_helper_app type=system_app_data_file
+user=system seinfo=platform name=org.lineageos.findx.face3d domain=face3d_app type=system_app_data_file

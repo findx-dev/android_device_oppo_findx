@@ -1,0 +1,22 @@
+on post-fs-data
+    # Templates of the oplus face HAL, it creates one directory per user here.
+    mkdir /data/vendor/face 0770 system system
+
+on boot
+    # Flood illuminator, laser projector and their thermal monitoring, driven
+    # by the face unlock service while the IR camera streams.
+    chown system system /proc/lm3643_enable
+    chown system system /proc/lm3644_enable
+    chown system system /proc/lm3644_power
+    chown system system /proc/ldmp_doe_security
+    chown system system /proc/oppo_face_common/face_ntc_svc
+    chmod 0660 /proc/lm3643_enable
+    chmod 0660 /proc/lm3644_enable
+    chmod 0660 /proc/lm3644_power
+    chmod 0660 /proc/ldmp_doe_security
+    chmod 0660 /proc/oppo_face_common/face_ntc_svc
+
+service vendor.face-hal-oplus /odm/bin/hw/vendor.oplus.hardware.biometrics.face@1.0-service
+    class late_start
+    user system
+    group system

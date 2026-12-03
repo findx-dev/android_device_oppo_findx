@@ -1,0 +1,2 @@
+# Face unlock
+oppo.camera.packname    u:object_r:face_camera_client_prop:s0 exact string

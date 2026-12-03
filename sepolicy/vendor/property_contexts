@@ -37,3 +37,8 @@ sys.thermal.               u:object_r:thermal_engine_prop:s0
 
 # Touchscreen gestures
 vendor.touch.              u:object_r:vendor_touch_prop:s0
+
+# Face unlock
+oppo.face.structurelight.   u:object_r:vendor_face_oplus_prop:s0
+persist.oppo.android.face.  u:object_r:vendor_face_oplus_prop:s0
+persist.vendor.oppo.face.   u:object_r:vendor_face_oplus_prop:s0

@@ -17,6 +17,10 @@
 import common
 import re
 
+def FullOTA_InstallBegin(info):
+  AddFaceModelCopy(info)
+  return
+
 def FullOTA_InstallEnd(info):
   OTA_InstallEnd(info)
   return
@@ -56,4 +60,71 @@ def AddTrustZoneAssertion(info, input_zip):
     if len(versions) and '*' not in versions:
       cmd = 'assert(xiaomi.verify_trustzone(' + ','.join(['"%s"' % tz for tz in versions]) + ') == "1" || abort("ERROR: This package requires firmware from an Android 10 based MIUI build. Please upgrade firmware and retry!"););'
       info.script.AppendExtra(cmd)
+  return
+
+# Copy face recognition model from stock odm partition to opporeserve2.
+FACE_MODEL_SCRIPT = '''#!/system/bin/sh
+
+MODEL_SHA1=8a5af2e5aa36d56d698bc39a3ed7d60036bf9649
+STOCK_MODEL=vendor/firmware/megviifacepp_model_tee
+MODEL=face_model_tee
+
+BLOCK=/dev/block/bootdevice/by-name
+TMP=/tmp/face_model
+RESERVE=$TMP/opporeserve
+
+sha1() {
+    sha1sum "$1" 2>/dev/null | cut -d " " -f 1
+}
+
+# Copies the model from an ODM tree mounted at $1 if it is the expected one.
+copy_from() {
+    [ "$(sha1 $1/$STOCK_MODEL)" = "$MODEL_SHA1" ] || return 1
+    cp $1/$STOCK_MODEL $RESERVE/$MODEL.tmp &&
+        chmod 0644 $RESERVE/$MODEL.tmp &&
+        mv $RESERVE/$MODEL.tmp $RESERVE/$MODEL &&
+        echo "face_model: copied from $2"
+}
+
+mkdir -p $RESERVE $TMP/odm $TMP/vendor $TMP/euclid
+if ! mount -t ext4 $BLOCK/opporeserve2 $RESERVE; then
+    echo "face_model: cannot mount opporeserve2"
+    exit 1
+fi
+
+if [ "$(sha1 $RESERVE/$MODEL)" != "$MODEL_SHA1" ]; then
+    # Plain ODM partition.
+    if mount -o ro $BLOCK/odm $TMP/odm; then
+        copy_from $TMP/odm "the odm partition"
+        umount $TMP/odm
+    fi
+    # ColorOS loop mounts its ODM from /vendor/euclid/odm.img instead.
+    if [ "$(sha1 $RESERVE/$MODEL)" != "$MODEL_SHA1" ] && mount -o ro $BLOCK/vendor $TMP/vendor; then
+        if [ -f $TMP/vendor/euclid/odm.img ] &&
+                mount -t ext4 -o ro,loop $TMP/vendor/euclid/odm.img $TMP/euclid; then
+            copy_from $TMP/euclid "the ColorOS euclid odm image"
+            umount $TMP/euclid
+        fi
+        umount $TMP/vendor
+    fi
+fi
+
+rm -f $RESERVE/$MODEL.tmp
+[ "$(sha1 $RESERVE/$MODEL)" = "$MODEL_SHA1" ]
+status=$?
+
+sync
+umount $RESERVE
+rm -rf $TMP
+exit $status
+'''
+
+def AddFaceModelCopy(info):
+  # Runs before the ODM partition is written, while it may still be stock.
+  common.ZipWriteStr(info.output_zip, "face_model.sh", FACE_MODEL_SCRIPT)
+  info.script.AppendExtra('package_extract_file("face_model.sh", "/tmp/face_model.sh");')
+  info.script.AppendExtra('set_metadata("/tmp/face_model.sh", "uid", 0, "gid", 0, "mode", 0755);')
+  info.script.AppendExtra('run_program("/tmp/face_model.sh") == 0 || abort("E3001: The face unlock model was not found. '
+                          'Install the latest stock ColorOS before installing LineageOS.");')
+  info.script.AppendExtra('delete("/tmp/face_model.sh");')
   return

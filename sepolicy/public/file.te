@@ -1,2 +1,5 @@
 # Motor
 type sysfs_motor, sysfs_type, fs_type;
+
+# Face unlock
+type proc_face, fs_type, proc_type;

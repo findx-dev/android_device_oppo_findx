@@ -1,0 +1,2 @@
+# Quota queries on the read-only face model mount.
+allow installd vendor_face_model_file:filesystem quotaget;

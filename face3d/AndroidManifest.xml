@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+     Runs as the system uid: servicemanager only lets system processes register
+     the face HAL, and seccamservice accepts callers owning package "android".
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.findx.face3d"
+    android:sharedUserId="android.uid.system">
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.SYSTEM_CAMERA" />
+
+    <queries>
+        <package android:name="com.qualcomm.qti.seccamservice" />
+    </queries>
+
+    <application
+        android:name=".FaceApp"
+        android:label="Face unlock"
+        android:persistent="true"
+        android:directBootAware="true"
+        android:defaultToDeviceProtectedStorage="true" />
+</manifest>

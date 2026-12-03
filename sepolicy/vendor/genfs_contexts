@@ -1,6 +1,12 @@
 genfscon debugfs /sched_features                      u:object_r:debugfs_sched_features:s0
 genfscon debugfs /wlan0                               u:object_r:debugfs_wlan:s0
 
+genfscon proc /ldmp_doe_security                      u:object_r:proc_face:s0
+genfscon proc /lm3643_enable                          u:object_r:proc_face:s0
+genfscon proc /lm3644_enable                          u:object_r:proc_face:s0
+genfscon proc /lm3644_power                           u:object_r:proc_face:s0
+genfscon proc /oppo_face_common                       u:object_r:proc_face:s0
+
 genfscon proc /touchpanel/double_tap_enable           u:object_r:sysfs_touchpanel:s0
 genfscon proc /touchpanel/coordinate                  u:object_r:proc_touchpanel_coordinate:s0
 

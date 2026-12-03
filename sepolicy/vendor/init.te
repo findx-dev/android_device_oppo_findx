@@ -6,3 +6,8 @@ dontaudit init { bt_firmware_file firmware_file }:filesystem getattr;
 # Light HAL
 allow init sysfs_graphics:file { open read write };
 allow init sysfs_leds:lnk_file read;
+
+# Face recognition model
+allow init vendor_face_model_file:dir mounton;
+allow init vendor_face_model_file:filesystem { getattr mount relabelfrom relabelto };
+allow init vendor_reserve_partition:blk_file r_file_perms;

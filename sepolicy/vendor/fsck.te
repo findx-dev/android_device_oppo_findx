@@ -1,1 +1,4 @@
 dontaudit fsck self:capability { kill };
+
+# opporeserve2, holding the face recognition model.
+allow fsck vendor_reserve_partition:blk_file rw_file_perms;

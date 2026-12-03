@@ -2,3 +2,7 @@ typeattribute tee data_between_core_and_vendor_violators;
 
 allow tee mnt_vendor_file:dir create_dir_perms;
 allow tee mnt_vendor_file:file create_file_perms;
+
+# The QSEE file listener stores and removes the face templates for the TA.
+allow tee vendor_face_data_file:dir rw_dir_perms;
+allow tee vendor_face_data_file:file create_file_perms;

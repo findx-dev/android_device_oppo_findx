@@ -1,0 +1,2 @@
+# Face unlock
+system_public_prop(face_camera_client_prop)

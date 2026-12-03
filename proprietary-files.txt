@@ -387,6 +387,29 @@ vendor/etc/init/vendor.qti.esepowermanager@1.0-service.rc|58a3866ad5a7613d9392c9
 vendor/lib64/hw/vendor.qti.esepowermanager@1.0-impl.so|81cd0527ccb009ed1d644409e5f16465b8a78da1
 vendor/lib64/vendor.qti.esepowermanager@1.0.so|f176bd6f4bb7fd4453479dd04c407a2d0cb41f9f
 
+# Face unlock
+odm/bin/hw/vendor.oplus.hardware.biometrics.face@1.0-service
+odm/lib64/libcalib_param_parser.so
+odm/lib64/librobust_match.so
+odm/lib64/librobust_solve.so
+odm/vendor/firmware/seccamfacereg64.b00
+odm/vendor/firmware/seccamfacereg64.b01
+odm/vendor/firmware/seccamfacereg64.b02
+odm/vendor/firmware/seccamfacereg64.b03
+odm/vendor/firmware/seccamfacereg64.b04
+odm/vendor/firmware/seccamfacereg64.b05
+odm/vendor/firmware/seccamfacereg64.b06
+odm/vendor/firmware/seccamfacereg64.b07
+odm/vendor/firmware/seccamfacereg64.mdt
+system_ext/lib64/libQTEEConnector_system.so
+system_ext/lib64/libdisplayconfig.qti.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/libseccam-ipc.so
+system_ext/lib64/libseccam.so
+system_ext/lib64/libseccamservice.so
+system_ext/lib64/vendor.qti.hardware.qteeconnector@1.0.so
+system_ext/lib64/vendor.qti.hardware.seccam@1.0.so
+system_ext/priv-app/seccamservice/seccamservice.apk
+
 # Gatekeeper
 vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
 vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
@@ -900,7 +923,7 @@ vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so|3c0ab940c94d973e89
 vendor/lib64/libGPQTEEC_vendor.so|8d001dd0e22276ff877117d51dcb3386f67a228f
 vendor/lib64/libGPTEE_vendor.so|3dc7837571204f609bc93e4ca2d1b827ab11334d
 vendor/lib64/libQTEEConnector_vendor.so|a89cbeaed5302ab4a6ebe593f68bd2c104f02c7a
-vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so|a25a804e7b4c31e8033f0c7b6b563e2a5dc16b1b
+vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so;MODULE_SUFFIX=_vendor|a25a804e7b4c31e8033f0c7b6b563e2a5dc16b1b
 
 # Trusted User Interface - from Z01R WW_user_100.10.107.123_20210131
 vendor/bin/hw/vendor.qti.hardware.tui_comm@1.0-service-qti|9f5434d184f868c576ac86e950a305d6b4924430

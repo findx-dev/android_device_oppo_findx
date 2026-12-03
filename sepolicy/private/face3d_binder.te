@@ -1,0 +1,10 @@
+type face3d_binder, domain, coredomain;
+type face3d_binder_exec, system_file_type, exec_type, file_type;
+
+init_daemon_domain(face3d_binder)
+
+# Registers the face HAL implemented by face3d_app.
+hal_server_domain(face3d_binder, hal_face)
+binder_use(face3d_binder)
+allow face3d_binder face3d_service:service_manager find;
+binder_call(face3d_binder, face3d_app)

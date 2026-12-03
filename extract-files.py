@@ -36,6 +36,10 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
 
+def lib_fixup_system_ext_suffix(lib: str, partition: str, *args, **kwargs):
+    return f'{lib}_{partition}' if partition == 'system_ext' else None
+
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
@@ -56,6 +60,7 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.hardware.data.dynamicdds@1.0',
         'vendor.qti.hardware.data.iwlan@1.0',
         'vendor.qti.hardware.data.qmi@1.0',
+        'vendor.qti.hardware.qteeconnector@1.0',
         'vendor.qti.hardware.radio.ims@1.0',
         'vendor.qti.hardware.radio.ims@1.1',
         'vendor.qti.hardware.radio.ims@1.2',
@@ -67,13 +72,23 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.imsrtpservice@2.0.so',
         'vendor.qti.imsrtpservice@2.1.so',
     ): lib_fixup_vendor_suffix,
+    'libdisplayconfig.qti': lib_fixup_system_ext_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'odm/bin/hw/vendor.oplus.hardware.biometrics.face@1.0-service': blob_fixup()
+        .binary_regex_replace(
+            b'/odm/vendor/firmware/megviifacepp_model_tee',
+            b'/mnt/vendor/opporeserve/face_model_tee'.ljust(43, b'\x00'),
+        ),
+    'odm/lib64/libcalib_param_parser.so': blob_fixup()
+        .binary_regex_replace(rb'libstdc\+\+\.so\x00', b'libc.so\x00\x00\x00\x00\x00\x00'),
     'system_ext/lib64/libantradio.so': blob_fixup()
         .add_needed('libnativehelper_shim.so'),
     'system_ext/lib64/lib-imsvideocodec.so': blob_fixup()
         .add_needed('libgui_shim.so'),
+    'system_ext/priv-app/seccamservice/seccamservice.apk': blob_fixup()
+        .apktool_patch('blob-patches/seccamservice/'),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .regex_replace('oplus.sensors.ssc.so', ''),
     'vendor/lib64/libvidhance.so': blob_fixup()

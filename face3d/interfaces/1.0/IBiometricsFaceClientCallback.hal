@@ -1,0 +1,23 @@
+/*
+ * SPDX-FileCopyrightText: 2026 The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package vendor.oplus.hardware.biometrics.face@1.0;
+
+interface IBiometricsFaceClientCallback {
+    oneway onEnrollResult(uint64_t deviceId, uint32_t faceId, int32_t userId, uint32_t remaining);
+    oneway onAuthenticated(uint64_t deviceId, uint32_t faceId, int32_t userId, int32_t retryTimes,
+            vec<uint8_t> token);
+    oneway onAcquired(uint64_t deviceId, int32_t userId, FaceAcquiredInfo acquiredInfo,
+            int32_t vendorCode);
+    oneway onError(uint64_t deviceId, int32_t userId, FaceError error, int32_t vendorCode);
+    oneway onRemoved(uint64_t deviceId, vec<uint32_t> removed, int32_t userId);
+    oneway onEnumerate(uint64_t deviceId, vec<uint32_t> faceIds, int32_t userId);
+    oneway onLockoutChanged(uint64_t duration);
+    oneway onFilterFailedAcquired(uint64_t deviceId, uint32_t acquiredInfo);
+    oneway onFailReasonAcquired(uint64_t deviceId, uint32_t acquiredInfo);
+    oneway unlockRawImageDelivery(uint32_t clientMode);
+    oneway onStaticsReport(uint32_t sexuality, uint32_t age);
+    oneway onExtralTaskAcquired(uint64_t deviceId, uint32_t acquiredType, uint32_t info);
+};

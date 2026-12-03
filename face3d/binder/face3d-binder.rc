@@ -1,0 +1,4 @@
+service face3d-binder /system_ext/bin/face3d-binder
+    class late_start
+    user system
+    group system

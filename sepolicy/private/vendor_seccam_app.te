@@ -1,0 +1,3 @@
+# seccamservice forwards the IR frame results to the oplus face HAL.
+hal_client_domain(vendor_seccam_app, hal_face)
+binder_call(vendor_seccam_app, face3d_app)

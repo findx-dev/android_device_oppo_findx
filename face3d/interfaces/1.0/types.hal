@@ -1,0 +1,75 @@
+/*
+ * SPDX-FileCopyrightText: 2026 The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package vendor.oplus.hardware.biometrics.face@1.0;
+
+enum Status : uint32_t {
+    OK = 0,
+    ILLEGAL_ARGUMENT = 1,
+    OPERATION_NOT_SUPPORTED = 2,
+    INTERNAL_ERROR = 3,
+    NOT_ENROLLED = 4,
+};
+
+enum Feature : uint32_t {
+    REQUIRE_ATTENTION = 1,
+    REQUIRE_DIVERSITY = 2,
+};
+
+enum FaceError : int32_t {
+    HW_UNAVAILABLE = 1,
+    UNABLE_TO_PROCESS = 2,
+    TIMEOUT = 3,
+    NO_SPACE = 4,
+    CANCELED = 5,
+    UNABLE_TO_REMOVE = 6,
+    LOCKOUT = 7,
+    VENDOR = 8,
+    LOCKOUT_PERMANENT = 9,
+};
+
+enum FaceAcquiredInfo : int32_t {
+    GOOD = 0,
+    INSUFFICIENT = 1,
+    TOO_BRIGHT = 2,
+    TOO_DARK = 3,
+    TOO_CLOSE = 4,
+    TOO_FAR = 5,
+    FACE_TOO_HIGH = 6,
+    FACE_TOO_LOW = 7,
+    FACE_TOO_RIGHT = 8,
+    FACE_TOO_LEFT = 9,
+    POOR_GAZE = 10,
+    NOT_DETECTED = 11,
+    TOO_MUCH_MOTION = 12,
+    RECALIBRATE = 13,
+    TOO_DIFFERENT = 14,
+    TOO_SIMILAR = 15,
+    PAN_TOO_EXTREME = 16,
+    TILT_TOO_EXTREME = 17,
+    ROLL_TOO_EXTREME = 18,
+    FACE_OBSCURED = 19,
+    START = 20,
+    SENSOR_DIRTY = 21,
+    VENDOR = 22,
+    ACQUIRED_HACKER = 104,
+};
+
+enum FaceLogType : uint32_t {
+    TYPE_LOG = 1,
+    TYPE_IMAGE = 2,
+    TYPE_PERF = 3,
+};
+
+enum SwitchType : uint32_t {
+    TYPE_CLOSE_EYE_DETECT = 1,
+};
+
+struct RectHal {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};

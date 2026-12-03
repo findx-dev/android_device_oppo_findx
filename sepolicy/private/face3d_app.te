@@ -1,0 +1,33 @@
+type face3d_app, domain, coredomain;
+
+app_domain(face3d_app)
+
+# Like system_app, it reaches the per-user system directories.
+typeattribute face3d_app mlstrustedsubject;
+
+# Implements the face AIDL HAL on top of the oplus face HAL. Apps cannot be
+# HAL servers, face3d_binder registers the binder published here.
+add_service(face3d_app, face3d_service)
+binder_call(face3d_app, face3d_binder)
+hal_client_domain(face3d_app, hal_face)
+hwbinder_use(face3d_app)
+
+allow face3d_app {
+    activity_service
+    app_api_service
+    cameraserver_service
+}:service_manager find;
+
+# Secure IR frames are handled by seccamservice.
+binder_call(face3d_app, vendor_seccam_app)
+
+# Flood illuminator, laser projector and their thermal nodes.
+allow face3d_app proc_face:dir search;
+allow face3d_app proc_face:file rw_file_perms;
+
+# Makes the camera HAL build the secure IR pipeline.
+set_prop(face3d_app, face_camera_client_prop)
+
+allow face3d_app system_data_file:dir search;
+allow face3d_app system_app_data_file:dir create_dir_perms;
+allow face3d_app system_app_data_file:{ file lnk_file } create_file_perms;
