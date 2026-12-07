@@ -74,6 +74,11 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libnativehelper_shim.so'),
     'system_ext/lib64/lib-imsvideocodec.so': blob_fixup()
         .add_needed('libgui_shim.so'),
+    'vendor/bin/cnss-daemon': blob_fixup()
+        .sig_replace(
+            '20 00 80 52 61 0A 80 52 C2 00 80 52',  # mov w0,#1; mov w1,#0x53; mov w2,#6
+            '20 00 80 52 A1 09 80 52 C2 00 80 52',  # mov w0,#1; mov w1,#0x4d; mov w2,#6
+        ),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .regex_replace('oplus.sensors.ssc.so', ''),
     'vendor/lib64/libvidhance.so': blob_fixup()
